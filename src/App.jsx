@@ -46,21 +46,21 @@ export default function App() {
       category: "Full-Stack Web App",
       icon: <GraduationCap className="w-5 h-5 text-orange-600" />,
       description: "Comprehensive ERP for educational institutions featuring student enrollment, fee collection, attendance, grading engine, and parent portals.",
-      tech: ["React", "Node.js", "Oracle DB", "REST API"]
+      tech: ["Laravel", "CodeIgniter", "MySQL", "React"]
     },
     {
       title: "Learning Management System (LMS)",
       category: "Web Application",
       icon: <FileCode2 className="w-5 h-5 text-blue-600" />,
       description: "Interactive online learning platform with course management, quiz builder, student progress tracking, and certificate generation.",
-      tech: ["Oracle APEX", "PL/SQL", "JavaScript", "HTML5"]
+      tech: ["Laravel", "Oracle APEX", "PL/SQL", "Bootstrap"]
     },
     {
       title: "Enterprise CRM Solution",
       category: "Business Software",
       icon: <Building2 className="w-5 h-5 text-emerald-600" />,
       description: "Customer relationship manager supporting sales lead pipelines, automated email notifications, customer history, and analytical dashboards.",
-      tech: ["React", "Tailwind CSS", "Oracle Forms / APEX"]
+      tech: ["CodeIgniter", "React", "Oracle Forms / APEX"]
     },
     {
       title: "Oracle Forms & APEX Modernization",
@@ -73,19 +73,19 @@ export default function App() {
 
   const services = [
     {
-      title: "Freelance Web Development",
-      description: "Building responsive, modern, fast web applications custom-tailored to business requirements.",
-      icon: <Globe style={{ color: '#ea580c' }} />
+      title: "Laravel & CodeIgniter Development",
+      description: "Building new web applications or enhancing existing codebases using PHP frameworks like Laravel & CodeIgniter with clean architecture.",
+      icon: <FileCode2 style={{ color: '#ea580c' }} />
     },
     {
-      title: "Oracle Database Administration",
-      description: "Expert DBA services: database installation, performance tuning, backup & recovery, security, and maintenance.",
+      title: "UI/UX Beautification & Code Modification",
+      description: "Transforming clunky, outdated systems into modern, responsive, visually stunning web interfaces with clean user experience.",
+      icon: <Sparkles style={{ color: '#ec4899' }} />
+    },
+    {
+      title: "Oracle DBA & APEX Applications",
+      description: "Expert Oracle Database Administration, database tuning, and enterprise APEX / Forms development.",
       icon: <Database style={{ color: '#0284c7' }} />
-    },
-    {
-      title: "Oracle Forms & APEX Applications",
-      description: "Designing and developing robust enterprise solutions using Oracle Forms and modern Oracle APEX.",
-      icon: <Cpu style={{ color: '#16a34a' }} />
     }
   ];
 
@@ -153,7 +153,7 @@ export default function App() {
             <div>
               <div className="shad-badge shad-badge-primary" style={{ marginBottom: '16px' }}>
                 <Sparkles size={14} style={{ marginRight: '6px' }} />
-                <span>AVAILABLE FOR FREELANCE PROJECTS</span>
+                <span>HIGH QUALITY • AFFORDABLE FREELANCE RATES</span>
               </div>
 
               <h1 style={{ fontSize: '2.75rem', fontWeight: 800, color: 'var(--foreground)', lineHeight: 1.2, marginBottom: '16px' }}>
@@ -161,9 +161,9 @@ export default function App() {
                 Full-Stack Web Developer & Oracle DBA.
               </h1>
 
-              <p style={{ fontSize: '1.05rem', color: 'var(--muted-foreground)', marginBottom: '24px', lineHeight: 1.7 }}>
-                Welcome to <strong>makorro.com</strong>! I am an experienced freelance developer specializing in full-stack web applications and enterprise database solutions. 
-                Whether you need a custom web app or an end-to-end <strong>Oracle Forms / APEX</strong> system, I deliver reliable, high-performance software tailored to your goals.
+              <p style={{ fontSize: '1.05rem', color: 'var(--muted-foreground)', marginBottom: '20px', lineHeight: 1.7 }}>
+                Welcome to <strong>makorro.com</strong>! I am an experienced freelance software engineer specialized in building new web applications as well as <strong>modifying, upgrading, and beautifying existing legacy projects</strong>. 
+                Whether you need a project in <strong>Laravel, CodeIgniter, React, or Oracle Forms / APEX</strong>, I deliver top-tier, highly affordable solutions.
               </p>
 
               {/* Language Tags */}
