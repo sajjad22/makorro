@@ -20,12 +20,17 @@ import {
   FileCode2,
   Server,
   Menu,
-  X
+  X,
+  Info,
+  ShieldCheck,
+  Heart,
+  ExternalLink as LinkIcon
 } from 'lucide-react';
 
 export default function App() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showInfoModal, setShowInfoModal] = useState(false);
 
   const triggerConfetti = () => {
     confetti({
@@ -140,19 +145,59 @@ export default function App() {
             <a href="#about" style={{ color: 'var(--muted-foreground)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>About</a>
             <a href="#services" style={{ color: 'var(--muted-foreground)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Services</a>
             <a href="#projects" style={{ color: 'var(--muted-foreground)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Projects</a>
+            <button 
+              onClick={() => setShowInfoModal(true)} 
+              title="App Info & Privacy Notice"
+              style={{
+                background: 'var(--secondary)',
+                border: '1px solid var(--border)',
+                borderRadius: '50%',
+                width: '36px',
+                height: '36px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                color: 'var(--primary)',
+                transition: 'all 0.2s ease'
+              }}
+            >
+              <Info size={20} />
+            </button>
             <button onClick={handleCopyEmail} className="shad-btn-primary">
               <Mail size={16} /> Contact Me
             </button>
           </nav>
 
           {/* Mobile Menu Hamburger Button */}
-          <button 
-            className="mobile-menu-btn" 
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation menu"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <button 
+              onClick={() => setShowInfoModal(true)} 
+              className="mobile-info-btn"
+              title="App Info & Privacy Notice"
+              style={{
+                background: 'var(--secondary)',
+                border: '1px solid var(--border)',
+                borderRadius: '50%',
+                width: '36px',
+                height: '36px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                color: 'var(--primary)'
+              }}
+            >
+              <Info size={20} />
+            </button>
+            <button 
+              className="mobile-menu-btn" 
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Dropdown Menu */}
@@ -391,6 +436,137 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* INFO / CREDIT & OFFLINE PRIVACY MODAL */}
+      {showInfoModal && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'rgba(15, 23, 42, 0.6)',
+          backdropFilter: 'blur(4px)',
+          zIndex: 100,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '20px'
+        }}>
+          <div className="shad-card" style={{
+            maxWidth: '480px',
+            width: '100%',
+            padding: '28px',
+            position: 'relative',
+            backgroundColor: '#ffffff',
+            boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)'
+          }}>
+            {/* Close Button */}
+            <button 
+              onClick={() => setShowInfoModal(false)}
+              style={{
+                position: 'absolute',
+                top: '16px',
+                right: '16px',
+                background: 'transparent',
+                border: 'none',
+                cursor: 'pointer',
+                color: 'var(--muted-foreground)'
+              }}
+            >
+              <X size={20} />
+            </button>
+
+            {/* Modal Header */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
+              <div style={{
+                width: '40px',
+                height: '40px',
+                borderRadius: '50%',
+                background: '#fff7ed',
+                border: '1px solid #ffedd5',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'var(--primary)'
+              }}>
+                <Info size={22} />
+              </div>
+              <div>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--foreground)' }}>
+                  App Info & Privacy
+                </h3>
+                <div style={{ fontSize: '0.8rem', color: 'var(--primary)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  Made with <Heart size={14} color="#ea580c" fill="#ea580c" /> • 100% Free
+                </div>
+              </div>
+            </div>
+
+            {/* Credits Section */}
+            <div style={{
+              background: 'var(--secondary)',
+              padding: '12px 16px',
+              borderRadius: '8px',
+              fontSize: '0.9rem',
+              fontWeight: 600,
+              color: 'var(--foreground)',
+              marginBottom: '16px'
+            }}>
+              Developed by <strong>Sajjad Ali</strong>
+            </div>
+
+            {/* Offline First & IndexedDB Notice */}
+            <div style={{ fontSize: '0.88rem', color: 'var(--muted-foreground)', lineHeight: 1.6, marginBottom: '16px' }}>
+              <p style={{ marginBottom: '10px', display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+                <ShieldCheck size={18} color="#16a34a" style={{ minWidth: '18px', marginTop: '2px' }} />
+                <span>
+                  <strong>Completely Offline-First App:</strong> All your data stays strictly inside your device. No external servers or third parties can see or access your information.
+                </span>
+              </p>
+
+              <div style={{
+                background: '#fef2f2',
+                border: '1px solid #fee2e2',
+                borderRadius: '8px',
+                padding: '12px',
+                color: '#991b1b',
+                fontSize: '0.85rem'
+              }}>
+                ⚠️ <strong>Important Backup Recommendation:</strong> The main data source is stored locally in your browser's <code>IndexedDB</code>. Please make sure to keep backups frequently so you don't lose data if browser cache is cleared.
+              </div>
+            </div>
+
+            {/* Twitter Link */}
+            <div style={{ borderTop: '1px solid var(--border)', paddingTop: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <a 
+                href="https://x.com/makorro" 
+                target="_blank" 
+                rel="noreferrer"
+                style={{
+                  color: 'var(--primary)',
+                  fontWeight: 600,
+                  fontSize: '0.9rem',
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                Follow on X: x.com/makorro <LinkIcon size={14} />
+              </a>
+
+              <button 
+                onClick={() => setShowInfoModal(false)}
+                className="shad-btn-primary"
+                style={{ padding: '8px 16px', fontSize: '0.85rem' }}
+              >
+                Got It
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
 
     </div>
   );
