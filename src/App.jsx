@@ -18,11 +18,14 @@ import {
   Terminal,
   Cpu,
   FileCode2,
-  Server
+  Server,
+  Menu,
+  X
 } from 'lucide-react';
 
 export default function App() {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const triggerConfetti = () => {
     confetti({
@@ -103,37 +106,37 @@ export default function App() {
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+        backgroundColor: 'rgba(255, 255, 255, 0.95)',
         backdropFilter: 'blur(8px)',
         borderBottom: '1px solid var(--border)'
       }}>
         <div style={{
           maxWidth: '1100px',
           margin: '0 auto',
-          padding: '12px 24px',
+          padding: '12px 20px',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center'
         }}>
           {/* Logo & Brand */}
-          <a href="#" style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}>
+          <a href="#" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
             <img 
               src="/assets/makorro.png" 
               alt="Makorro Logo" 
-              style={{ width: '42px', height: '42px', objectFit: 'contain' }}
+              style={{ width: '38px', height: '38px', objectFit: 'contain' }}
             />
             <div>
-              <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--foreground)', letterSpacing: '-0.5px' }}>
+              <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--foreground)', letterSpacing: '-0.5px' }}>
                 makorro<span style={{ color: 'var(--primary)' }}>.com</span>
               </span>
-              <div style={{ fontSize: '0.7rem', color: 'var(--muted-foreground)', fontWeight: 500 }}>
-                Sajjad Ali • Freelance Engineer & Oracle DBA
+              <div style={{ fontSize: '0.68rem', color: 'var(--muted-foreground)', fontWeight: 500 }}>
+                Sajjad Ali • Web Dev & Oracle DBA
               </div>
             </div>
           </a>
 
-          {/* Nav Links */}
-          <nav style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+          {/* Desktop Nav Links */}
+          <nav className="nav-links-desktop">
             <a href="#about" style={{ color: 'var(--muted-foreground)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>About</a>
             <a href="#services" style={{ color: 'var(--muted-foreground)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Services</a>
             <a href="#projects" style={{ color: 'var(--muted-foreground)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 500 }}>Projects</a>
@@ -141,33 +144,83 @@ export default function App() {
               <Mail size={16} /> Contact Me
             </button>
           </nav>
+
+          {/* Mobile Menu Hamburger Button */}
+          <button 
+            className="mobile-menu-btn" 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle navigation menu"
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
+
+        {/* Mobile Dropdown Menu */}
+        {mobileMenuOpen && (
+          <div style={{
+            background: '#ffffff',
+            borderBottom: '1px solid var(--border)',
+            padding: '16px 20px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '12px'
+          }}>
+            <a 
+              href="#about" 
+              onClick={() => setMobileMenuOpen(false)} 
+              style={{ color: 'var(--foreground)', textDecoration: 'none', fontSize: '1rem', fontWeight: 600, padding: '8px 0' }}
+            >
+              About
+            </a>
+            <a 
+              href="#services" 
+              onClick={() => setMobileMenuOpen(false)} 
+              style={{ color: 'var(--foreground)', textDecoration: 'none', fontSize: '1rem', fontWeight: 600, padding: '8px 0' }}
+            >
+              Services
+            </a>
+            <a 
+              href="#projects" 
+              onClick={() => setMobileMenuOpen(false)} 
+              style={{ color: 'var(--foreground)', textDecoration: 'none', fontSize: '1rem', fontWeight: 600, padding: '8px 0' }}
+            >
+              Projects
+            </a>
+            <button 
+              onClick={() => { handleCopyEmail(); setMobileMenuOpen(false); }} 
+              className="shad-btn-primary" 
+              style={{ width: '100%', marginTop: '8px' }}
+            >
+              <Mail size={16} /> Contact Me
+            </button>
+          </div>
+        )}
       </header>
 
       {/* MAIN CONTENT */}
-      <main style={{ maxWidth: '1100px', margin: '0 auto', padding: '40px 24px', flex: 1, width: '100%' }}>
+      <main style={{ maxWidth: '1100px', margin: '0 auto', padding: '24px 20px', flex: 1, width: '100%' }}>
         
         {/* HERO SECTION */}
-        <section id="about" style={{ padding: '40px 0 60px 0' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '40px', alignItems: 'center' }}>
+        <section id="about" style={{ padding: '20px 0 40px 0' }}>
+          <div className="hero-grid">
             <div>
-              <div className="shad-badge shad-badge-primary" style={{ marginBottom: '16px' }}>
+              <div className="shad-badge shad-badge-primary" style={{ marginBottom: '16px', display: 'inline-flex' }}>
                 <Sparkles size={14} style={{ marginRight: '6px' }} />
                 <span>HIGH QUALITY • AFFORDABLE FREELANCE RATES</span>
               </div>
 
-              <h1 style={{ fontSize: '2.75rem', fontWeight: 800, color: 'var(--foreground)', lineHeight: 1.2, marginBottom: '16px' }}>
+              <h1 className="hero-title" style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--foreground)', lineHeight: 1.2, marginBottom: '16px' }}>
                 Hi, I'm <span style={{ color: 'var(--primary)' }}>Sajjad Ali</span>. <br />
                 Full-Stack Web Developer & Oracle DBA.
               </h1>
 
-              <p style={{ fontSize: '1.05rem', color: 'var(--muted-foreground)', marginBottom: '20px', lineHeight: 1.7 }}>
+              <p style={{ fontSize: '1rem', color: 'var(--muted-foreground)', marginBottom: '20px', lineHeight: 1.6 }}>
                 Welcome to <strong>makorro.com</strong>! I am an experienced freelance software engineer specialized in building new web applications as well as <strong>modifying, upgrading, and beautifying existing legacy projects</strong>. 
                 Whether you need a project in <strong>Laravel, CodeIgniter, React, or Oracle Forms / APEX</strong>, I deliver top-tier, highly affordable solutions.
               </p>
 
               {/* Language Tags */}
-              <div style={{ marginBottom: '28px', display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+              <div style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--foreground)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <Languages size={16} color="var(--primary)" /> Languages:
                 </span>
@@ -191,22 +244,22 @@ export default function App() {
 
             {/* Profile Logo Card */}
             <div style={{ display: 'flex', justifyContent: 'center' }}>
-              <div className="shad-card" style={{ padding: '36px', textAlign: 'center', maxWidth: '320px', width: '100%' }}>
+              <div className="shad-card" style={{ padding: '28px', textAlign: 'center', maxWidth: '320px', width: '100%' }}>
                 <div style={{
-                  width: '120px',
-                  height: '120px',
-                  margin: '0 auto 20px auto',
+                  width: '100px',
+                  height: '100px',
+                  margin: '0 auto 16px auto',
                   borderRadius: '50%',
                   background: '#fff7ed',
                   border: '2px solid #ffedd5',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  padding: '12px'
+                  padding: '10px'
                 }}>
                   <img src="/assets/makorro.png" alt="Makorro Ant Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 </div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--foreground)' }}>Makorro Concept</h3>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--foreground)' }}>Makorro Concept</h3>
                 <p style={{ fontSize: '0.85rem', color: 'var(--muted-foreground)', marginTop: '6px' }}>
                   Hardworking, focused, and capable of delivering big results for every client.
                 </p>
@@ -216,33 +269,33 @@ export default function App() {
         </section>
 
         {/* SERVICES / EXPERTISE */}
-        <section id="services" style={{ padding: '40px 0' }}>
+        <section id="services" style={{ padding: '30px 0' }}>
           <div style={{ textTransform: 'uppercase', fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary)', letterSpacing: '1px', marginBottom: '6px' }}>
             WHAT I DO
           </div>
-          <h2 style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--foreground)', marginBottom: '24px' }}>
+          <h2 style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--foreground)', marginBottom: '20px' }}>
             Core Expertise & Services
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
+          <div className="services-grid">
             {services.map((srv, idx) => (
-              <div key={idx} className="shad-card" style={{ padding: '28px' }}>
+              <div key={idx} className="shad-card" style={{ padding: '24px' }}>
                 <div style={{
-                  width: '44px',
-                  height: '44px',
+                  width: '40px',
+                  height: '40px',
                   borderRadius: '10px',
                   background: 'var(--secondary)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  marginBottom: '16px'
+                  marginBottom: '14px'
                 }}>
                   {srv.icon}
                 </div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--foreground)', marginBottom: '8px' }}>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--foreground)', marginBottom: '8px' }}>
                   {srv.title}
                 </h3>
-                <p style={{ fontSize: '0.9rem', color: 'var(--muted-foreground)', lineHeight: 1.6 }}>
+                <p style={{ fontSize: '0.88rem', color: 'var(--muted-foreground)', lineHeight: 1.5 }}>
                   {srv.description}
                 </p>
               </div>
@@ -251,36 +304,34 @@ export default function App() {
         </section>
 
         {/* FEATURED PROJECTS */}
-        <section id="projects" style={{ padding: '40px 0' }}>
+        <section id="projects" style={{ padding: '30px 0' }}>
           <div style={{ textTransform: 'uppercase', fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary)', letterSpacing: '1px', marginBottom: '6px' }}>
             PORTFOLIO
           </div>
-          <h2 style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--foreground)', marginBottom: '24px' }}>
+          <h2 style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--foreground)', marginBottom: '20px' }}>
             Delivered Solutions & Projects
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '20px' }}>
+          <div className="projects-grid">
             {projects.map((proj, idx) => (
-              <div key={idx} className="shad-card" style={{ padding: '28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <div key={idx} className="shad-card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      {proj.icon}
-                      <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--foreground)' }}>{proj.title}</h3>
-                    </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
+                    {proj.icon}
+                    <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--foreground)' }}>{proj.title}</h3>
                   </div>
-                  <span className="shad-badge shad-badge-secondary" style={{ marginBottom: '14px' }}>
+                  <span className="shad-badge shad-badge-secondary" style={{ marginBottom: '12px' }}>
                     {proj.category}
                   </span>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--muted-foreground)', margin: '12px 0 20px 0', lineHeight: 1.6 }}>
+                  <p style={{ fontSize: '0.88rem', color: 'var(--muted-foreground)', margin: '10px 0 16px 0', lineHeight: 1.5 }}>
                     {proj.description}
                   </p>
                 </div>
 
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', paddingTop: '12px', borderTop: '1px solid var(--border)' }}>
+                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', paddingTop: '12px', borderTop: '1px solid var(--border)' }}>
                   {proj.tech.map((t, i) => (
                     <span key={i} style={{
-                      fontSize: '0.75rem',
+                      fontSize: '0.72rem',
                       fontFamily: 'var(--font-mono)',
                       background: 'var(--secondary)',
                       color: 'var(--foreground)',
@@ -297,15 +348,15 @@ export default function App() {
         </section>
 
         {/* CALL TO ACTION */}
-        <section style={{ padding: '40px 0 20px 0' }}>
-          <div className="shad-card" style={{ padding: '40px', textAlign: 'center', background: 'linear-gradient(135deg, #ffffff, #fff7ed)' }}>
-            <h2 style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--foreground)', marginBottom: '12px' }}>
+        <section style={{ padding: '30px 0 10px 0' }}>
+          <div className="shad-card cta-box" style={{ padding: '32px 20px', textAlign: 'center', background: 'linear-gradient(135deg, #ffffff, #fff7ed)' }}>
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--foreground)', marginBottom: '10px' }}>
               Have a Project in Mind?
             </h2>
-            <p style={{ color: 'var(--muted-foreground)', maxWidth: '540px', margin: '0 auto 24px auto', fontSize: '0.95rem' }}>
+            <p style={{ color: 'var(--muted-foreground)', maxWidth: '540px', margin: '0 auto 20px auto', fontSize: '0.9rem' }}>
               Whether you are looking to build a new Web Application, School ERP, CRM, LMS, or need assistance with your Oracle Database & APEX systems, let's talk!
             </p>
-            <button onClick={handleCopyEmail} className="shad-btn-primary" style={{ padding: '12px 28px', fontSize: '1rem' }}>
+            <button onClick={handleCopyEmail} className="shad-btn-primary" style={{ padding: '10px 24px', fontSize: '0.95rem' }}>
               <Mail size={18} /> Contact Sajjad Ali (sajjad224@gmail.com)
             </button>
           </div>
@@ -317,8 +368,8 @@ export default function App() {
       <footer style={{
         borderTop: '1px solid var(--border)',
         backgroundColor: '#ffffff',
-        padding: '24px',
-        marginTop: '40px'
+        padding: '20px',
+        marginTop: '30px'
       }}>
         <div style={{
           maxWidth: '1100px',
@@ -329,13 +380,13 @@ export default function App() {
           flexWrap: 'wrap',
           gap: '12px'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <img src="/assets/makorro.png" alt="Logo" style={{ width: '24px', height: '24px' }} />
-            <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--foreground)' }}>makorro.com</span>
-            <span style={{ fontSize: '0.85rem', color: 'var(--muted-foreground)' }}>— Sajjad Ali</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <img src="/assets/makorro.png" alt="Logo" style={{ width: '22px', height: '22px' }} />
+            <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--foreground)' }}>makorro.com</span>
+            <span style={{ fontSize: '0.82rem', color: 'var(--muted-foreground)' }}>— Sajjad Ali</span>
           </div>
 
-          <div style={{ fontSize: '0.85rem', color: 'var(--muted-foreground)' }}>
+          <div style={{ fontSize: '0.82rem', color: 'var(--muted-foreground)' }}>
             © {new Date().getFullYear()} Makorro. All rights reserved.
           </div>
         </div>
