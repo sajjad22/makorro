@@ -33,7 +33,6 @@ import {
 export default function App() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [showInfoModal, setShowInfoModal] = useState(false);
   const [isVisible, setIsVisible] = useState({});
 
   useEffect(() => {
@@ -178,25 +177,6 @@ export default function App() {
           <nav className="nav-links-desktop">
             <a href="#services" style={{ color: 'var(--foreground)', textDecoration: 'none', fontSize: '0.95rem', fontWeight: 600 }}>Services</a>
             <a href="#systems" style={{ color: 'var(--foreground)', textDecoration: 'none', fontSize: '0.95rem', fontWeight: 600 }}>Ready Systems</a>
-            <button 
-              onClick={() => setShowInfoModal(true)} 
-              title="App Info"
-              style={{
-                background: 'var(--secondary)',
-                border: '1px solid var(--border)',
-                borderRadius: '50%',
-                width: '40px',
-                height: '40px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                color: 'var(--primary)',
-                transition: 'all 0.2s ease'
-              }}
-            >
-              <Info size={20} />
-            </button>
             <button onClick={openChat} className="shad-btn-primary">
               <MessageCircle size={16} /> Live Chat
             </button>
@@ -388,103 +368,7 @@ export default function App() {
         </div>
       </footer>
 
-      {/* INFO MODAL */}
-      {showInfoModal && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: 'rgba(15, 23, 42, 0.7)',
-          backdropFilter: 'blur(6px)',
-          zIndex: 100,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '20px'
-        }}>
-          <div className="shad-card" style={{
-            maxWidth: '500px',
-            width: '100%',
-            padding: '32px',
-            position: 'relative',
-            backgroundColor: '#ffffff',
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)'
-          }}>
-            <button 
-              onClick={() => setShowInfoModal(false)}
-              style={{
-                position: 'absolute',
-                top: '20px',
-                right: '20px',
-                background: 'transparent',
-                border: 'none',
-                cursor: 'pointer',
-                color: 'var(--muted-foreground)'
-              }}
-            >
-              <X size={24} />
-            </button>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-              <div style={{
-                width: '48px',
-                height: '48px',
-                borderRadius: '50%',
-                background: '#fff7ed',
-                border: '2px solid #ffedd5',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--primary)'
-              }}>
-                <Info size={24} />
-              </div>
-              <div>
-                <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--foreground)' }}>
-                  App Info
-                </h3>
-                <div style={{ fontSize: '0.9rem', color: 'var(--primary)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  Made with <Heart size={16} color="#ea580c" fill="#ea580c" /> • 100% Free
-                </div>
-              </div>
-            </div>
-
-            <div style={{
-              background: 'var(--secondary)',
-              padding: '16px 20px',
-              borderRadius: '12px',
-              fontSize: '1rem',
-              fontWeight: 600,
-              color: 'var(--foreground)',
-              marginBottom: '24px'
-            }}>
-              Developed by <strong>Sajjad Ali</strong>
-            </div>
-
-            <div style={{ fontSize: '0.95rem', color: 'var(--muted-foreground)', lineHeight: 1.6, marginBottom: '24px' }}>
-              <p style={{ marginBottom: '16px', display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                <ShieldCheck size={20} color="#16a34a" style={{ minWidth: '20px', marginTop: '2px' }} />
-                <span>
-                  <strong>Completely Offline-First App:</strong> All your data stays strictly inside your device. No external servers or third parties can see or access your information.
-                </span>
-              </p>
-            </div>
-
-            <div style={{ borderTop: '1px solid var(--border)', paddingTop: '20px', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
-              <button 
-                onClick={() => setShowInfoModal(false)}
-                className="shad-btn-primary"
-                style={{ padding: '10px 24px', fontSize: '0.95rem' }}
-              >
-                Got It
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
 
     </div>
   );
