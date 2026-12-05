@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.name} (${profile.handle})`,
+  description = profile.bio,
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          <img src="/assets/makorro.png" alt="Makorro" />
+          <span>makorro.com</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/#what-i-do">About</a>
+          <a href="/#now">Now</a>
+          <a href="/#works">Works</a>
+          <a href="/blog" aria-current={pathname.startsWith('/blog') ? 'page' : undefined}>Blog</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© {new Date().getFullYear()} {profile.name} ({profile.handle})</span>
+        <span>Built with Astro</span>
+      </div>
+    </footer>
+  </body>
+</html>

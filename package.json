@@ -1,30 +1,15 @@
 {
   "name": "makorro.com",
-  "private": true,
-  "version": "0.0.0",
   "type": "module",
+  "version": "1.0.0",
+  "private": true,
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
   },
   "dependencies": {
-    "canvas-confetti": "^1.9.4",
-    "lucide-react": "^1.28.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
-  },
-  "devDependencies": {
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.4",
-    "autoprefixer": "^10.5.4",
-    "clsx": "^2.1.1",
-    "oxlint": "^1.75.0",
-    "postcss": "^8.5.25",
-    "tailwind-merge": "^3.6.0",
-    "tailwindcss": "^4.3.3",
-    "vite": "^8.2.0"
+    "astro": "^5.0.0"
   }
 }

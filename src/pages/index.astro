@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile, whatIDo, now, works } from '../data/profile';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+---
+
+<BaseLayout>
+  <!-- PROFILE -->
+  <section class="profile" id="about">
+    <img src={profile.avatar} alt={profile.name} class="profile-avatar" />
+    <div>
+      <h1>{profile.name}</h1>
+      <p class="profile-tagline">{profile.tagline}</p>
+      <p class="profile-bio">{profile.bio}</p>
+      <div class="pill-links">
+        {profile.links.map((link) => (
+          <a href={link.href} class="pill-link" target="_blank" rel="noopener noreferrer">
+            {link.label} ↗
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I DO -->
+  <section id="what-i-do">
+    <h2 class="section-title">What I Do</h2>
+    <div class="grid-cards">
+      {whatIDo.map((item) => (
+        <div class="card">
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- WHAT I'M UP TO -->
+  <section id="now">
+    <h2 class="section-title">What I'm Up To</h2>
+    <div class="now-box">
+      <div class="now-meta">Updated {now.updated}</div>
+      <ul class="now-list">
+        {now.items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- MY WORKS -->
+  <section id="works">
+    <h2 class="section-title">Works & Projects</h2>
+    <div class="stack">
+      {works.map((work) => (
+        <a href={work.href} class="work-card" target="_blank" rel="noopener noreferrer">
+          <div class="work-head">
+            <span class="work-title">{work.title}</span>
+            <span class="work-arrow">↗</span>
+          </div>
+          <p class="work-desc">{work.description}</p>
+          <div class="tags">
+            {work.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- BLOGS -->
+  <section id="blog">
+    <h2 class="section-title">Writing</h2>
+    <div>
+      {posts.map((post) => (
+        <a href={`/blog/${post.id}`} class="post-item">
+          <div>
+            <div class="post-title">{post.data.title}</div>
+            <p class="post-desc">{post.data.description}</p>
+          </div>
+          <time class="post-date" datetime={post.data.pubDate.toISOString()}>
+            {formatDate(post.data.pubDate)}
+          </time>
+        </a>
+      ))}
+    </div>
+    <a href="/blog" class="more-link">All posts →</a>
+  </section>
+</BaseLayout>
