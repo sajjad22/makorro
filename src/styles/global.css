@@ -12,7 +12,6 @@
   --pen-red: #c81e1e;
   --link-blue: #0033cc;
   --link-hover: #dc2626;
-  --link-visited: magenta;
 }
 
 *,
@@ -26,20 +25,13 @@ body {
   background-color: var(--paper);
   color: var(--pen-blue);
   font-family: 'Pirah', 'Noto Naskh Arabic', 'Tahoma', sans-serif;
-  font-size: 1.25rem;
+  font-size: 1.55rem;
   line-height: 2;
 }
 
 a {
   color: var(--link-blue);
-  text-decoration: underline;
-  text-underline-offset: 0.42em;
-  text-underline-position: under;
-  text-decoration-thickness: 1.5px;
-}
-
-a:visited {
-  color: var(--link-visited);
+  text-decoration: none;
 }
 
 a:hover {
@@ -69,14 +61,14 @@ a:hover {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 16px 32px;
+  gap: 16px 36px;
   max-width: 100%;
-  font-size: 1.35rem;
+  font-size: 1.65rem;
 }
 
 /* Sub-pages: About, Projects, Social */
 .page-wrap {
-  max-width: 700px;
+  max-width: 740px;
   margin: 0 auto;
   padding: 48px 24px 64px;
 }
@@ -84,19 +76,19 @@ a:hover {
 .back-link {
   display: inline-block;
   margin-bottom: 24px;
-  font-size: 1.1rem;
+  font-size: 1.3rem;
 }
 
 h1 {
   margin: 0 0 20px;
-  font-size: 2rem;
+  font-size: 2.35rem;
   font-weight: normal;
   color: var(--pen-red);
 }
 
 h2 {
   margin: 0 0 8px;
-  font-size: 1.4rem;
+  font-size: 1.7rem;
   font-weight: normal;
   color: var(--pen-red);
 }
@@ -150,9 +142,14 @@ p {
 }
 
 @media (max-width: 600px) {
+  body {
+    font-size: 1.35rem;
+  }
+
   .nav-links {
     flex-direction: column;
     gap: 16px;
+    font-size: 1.45rem;
   }
 
   .page-wrap {
