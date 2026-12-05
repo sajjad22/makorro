@@ -1,11 +1,53 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = [
+  {
+    title: 'سنڌ سلامت (SindhSalamat)',
+    description:
+      'سنڌي ادب، ڪتابن ۽ ڪميونٽي لاءِ ڊجيٽل ويب پليٽفارم، جتي گڏجي ٽيڪنيڪل ڪم ڪيو اٿم.',
+    links: [
+      { label: 'ويب سائيٽ ڏسو', href: 'https://sindhsalamat.com' },
+    ],
+  },
+  {
+    title: 'هيلو سنڌ (HelloSindh)',
+    description:
+      'سنڌي ٻوليءَ جي پڙهندڙن لاءِ آنلائين مواد ۽ ويب ٽولز تي ٻڌل پراجيڪٽ.',
+    links: [
+      { label: 'ويب سائيٽ ڏسو', href: 'https://hellosindh.com' },
+    ],
+  },
+  {
+    title: 'مڪوڙو (makorro.com)',
+    description:
+      'منهنجي ذاتي سادي ويب سائيٽ، جيڪا Astro تي سنڌي ٻوليءَ ۽ Pirah فونٽ ۾ تيار ڪئي وئي آهي.',
+    links: [
+      { label: 'گٽ هب ڪوڊ', href: 'https://github.com/sajjad22/makorro' },
+    ],
+  },
+];
 ---
 
-<BaseLayout title="منصوبا — makorro.com">
-  <main class="sub-page">
-    <h1>منصوبا</h1>
-    <p>هي صفحو تعمير هيٺ آهي.</p>
-    <a href="/">واپس</a>
+<BaseLayout title="پراجيڪٽس — makorro.com">
+  <main class="page-wrap">
+    <a href="/" class="back-link">← واپس</a>
+    <h1>پراجيڪٽس</h1>
+
+    <ul class="item-list">
+      {projects.map((project) => (
+        <li>
+          <h2>{project.title}</h2>
+          <p>{project.description}</p>
+          <div class="item-links">
+            {project.links.map((link) => (
+              <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
   </main>
 </BaseLayout>
