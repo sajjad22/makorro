@@ -28,23 +28,27 @@ makorro.com/
 
 ---
 
-## 2. How to Edit Existing Pages
+## 2. Easy Way to Edit Content (RTL Web Editor)
 
-Open any file inside `src/pages/` and edit the HTML/Sindhi text directly:
+Because editing Sindhi (RTL) text inside code files can make the cursor jump, you can use the built-in local RTL editor:
 
-- **Home page:** `src/pages/index.astro` (logo + main links)
-- **About page:** `src/pages/about.astro` (`مون بابت`)
-- **Projects page:** `src/pages/projects.astro` (`پراجيڪٽس`) — add a new object to the `projects` array at the top of the file:
-  ```js
-  {
-    title: 'نئون پراجيڪٽ',
-    description: 'مختصر تعارف هتي لکو.',
-    links: [
-      { label: 'لنڪ ڏسو', href: 'https://example.com' },
-    ],
-  },
-  ```
-- **Social links page:** `src/pages/social.astro` (`سوشل ڳانڍاپا`) — replace placeholder URLs (`yourpage`, `923000000000`, `yourhandle`) with your real links.
+```bash
+npm run editor
+```
+
+Open `http://127.0.0.1:4322` in your browser. You can edit:
+- Home welcome text
+- About Me paragraphs
+- Projects (title, description, link)
+- Social Links (icon, label, URL)
+
+Clicking **Save** updates `src/data/site.json` directly (nothing from the editor is published to the live site).
+
+---
+
+## 3. How to Edit Files Manually
+
+- **Content data:** `src/data/site.json` (used by `index.astro`, `about.astro`, `projects.astro`, `social.astro`)
 - **Colors, font size, underline offset:** `src/styles/global.css`
 
 ---

@@ -1,24 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const projects = [
-  {
-    title: 'سنڌي شاعري ڪليڪشن',
-    description:
-      'سنڌي شاعرن جي شاعري',
-    links: [
-      { label: 'ويب سائيٽ ڏسو', href: 'https://poetry.makorro.com' },
-    ],
-  },
-  {
-    title: 'هيلو سنڌ (HelloSindh)',
-    description:
-      'سنڌي ٻوليءَ جي پڙهندڙن لاءِ آنلائين مواد ۽ ويب ٽولز تي ٻڌل پراجيڪٽ.',
-    links: [
-      { label: 'ويب سائيٽ ڏسو', href: 'https://hellosindh.com' },
-    ],
-  },
-];
+import site from '../data/site.json';
 ---
 
 <BaseLayout title="پراجيڪٽس — makorro.com">
@@ -27,7 +9,7 @@ const projects = [
     <h1>پراجيڪٽس</h1>
 
     <ul class="item-list">
-      {projects.map((project) => (
+      {site.projects.map((project) => (
         <li>
           <h2>{project.title}</h2>
           <p>{project.description}</p>

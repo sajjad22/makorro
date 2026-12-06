@@ -7,6 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "editor": "node editor.mjs",
+    "post-link": "node post-link.mjs",
     "astro": "astro"
   },
   "dependencies": {

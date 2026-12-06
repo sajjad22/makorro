@@ -14,9 +14,14 @@ const { title = 'makorro.com' } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/assets/makorro.png" />
+    <link rel="shortcut icon" type="image/png" href="/assets/makorro.png" />
+    <link rel="apple-touch-icon" href="/assets/makorro.png" />
     <title>{title}</title>
   </head>
   <body>
-    <slot />
+    <div class="site-shell">
+      <slot />
+      <footer class="site-footer">(C) makorro.com</footer>
+    </div>
   </body>
 </html>

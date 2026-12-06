@@ -1,0 +1,102 @@
+{
+  "home": {
+    "welcome": "ماڪوڙي جي ذاتي ويب پيج تي ڀليڪار"
+  },
+  "announcement": {
+    "enabled": true,
+    "text": "اعلان جي ٽيسٽ",
+    "linkLabel": "",
+    "linkHref": "",
+    "expiresAt": "2026-12-07"
+  },
+  "about": {
+    "title": "منهنجي باري ۾",
+    "paragraphs": [
+      "مان سجاد علي آهيان. سادو رهڻ ۽ خاموشيءَ سان ڪم ڪرڻ منهنجي طبيعت جو حصو آهي، ان ڪري پاڻ کي ”ماڪوڙو“ سڏرائڻ ۾ فخر محسوس ڪندو آهيان، اهڙو جيت جيڪو ننڍڙي وجود سان وڏن مقصدن لاءِ لڳاتار جاکوڙي ٿو.",
+      "مان هڪ فري لانس ويب ڊولپر ۽ ڊيٽابيس ايڊمنسٽريٽر آهيان. 2012ع کان وٺي سنڌ سلامت (Sindhsalamt.com) جي سمورن مکيه ڊجيٽل پراجيڪٽس ۽ هيلو سنڌ (Hellosindh.com) تي رضاڪارانه طور  خدمتون سرانجام ڏيندو پيو اچان.",
+      "ڊجيٽل اسڪرينن کان هٽي ڪري منهنجي زندگي شطرنج جي چالن، سنڌي توڙي اردو شاعريءَ جي حسناڪين، ۽ 60ع کان 90ع جي پراڻن هندي نغمن، پاڪستاني پاپ، ۽ دي بيٽلس، ڪوئين ۽ بڊي هولي جهڙن سدا بهار راڪ بينڊز جي سحر ۾ گُذري ٿي.\nمان پنهنجن ذاتي پراجيڪٽن ذريعي سنڌي ٻوليءَ جي ڊجيٽل خدمت ڪري رهيو آهيان، ۽ گڏوگڏ hellosindh.com ۽ sindhsalamat.com سان گڏجي پڻ ڪم ڪندو آهيان."
+    ]
+  },
+  "projects": [
+    {
+      "title": "سنڌي شاعري ",
+      "description": "تقريبن  2012 کان مختلف سنڌي شاعرن جي شاعري ٿوري ٿوري ڪري بلاگر تي سهيڙيندو ٿو اچان.  ",
+      "links": [
+        {
+          "label": "ڀيرو ڀريو",
+          "href": "https://poetry.makorro.com"
+        }
+      ]
+    },
+    {
+      "title": "ماڪوڙو ڊاٽ ڪام  (makorro.com)",
+      "description": "هيءَ منهنجي ذاتي ويب سائيٽ آهي، جيڪا Astro تي ۽ Pirah فونٽ ۾ تيار ڪئي وئي آهي.",
+      "links": [
+        {
+          "label": "ماڪوڙو ڊاٽ ڪام",
+          "href": "https://makorro.com"
+        }
+      ]
+    }
+  ],
+  "social": [
+    {
+      "icon": "facebook",
+      "label": "فيس بڪ پيج",
+      "href": "https://facebook.com/makorro"
+    },
+    {
+      "icon": "x",
+      "label": "ٽوئٽر يا ايڪس",
+      "href": "https://x.com/makorro"
+    },
+    {
+      "icon": "github",
+      "label": "گٽ هب ",
+      "href": "https://github.com/sajjad22"
+    },
+    {
+      "icon": "website",
+      "label": "ويبسائيٽ",
+      "href": "https://makorro.com"
+    },
+    {
+      "icon": "email",
+      "label": "برقي ميل ",
+      "href": "mailto:makorro@protonmail.com"
+    }
+  ],
+  "resourcesSheetUrl": "",
+  "resources": [
+    {
+      "title": "عبدل ماجد ڀڙيڳڙي جي آفيشل ويبسائيٽ",
+      "description": "",
+      "href": "https://bhurgri.com/",
+      "type": "web"
+    },
+    {
+      "title": "استاد بخاريءَ جا چوسٽآ",
+      "description": "",
+      "href": "https://ustadbukhari.vercel.app/",
+      "type": "web"
+    },
+    {
+      "title": "سنڌسلامت لفظيڪار",
+      "description": "سنڌي ٻوليءَ جو هڪ جامع لفظي ذخيرو ۽ هم قافيه لفظن جي ترت ڳولا جو سرشتو.",
+      "href": "https://lafzikar.sindhsalamat.com/",
+      "type": "web"
+    },
+    {
+      "title": "سنڌسلامت ڪتاب گهر",
+      "description": "آنلائن سنڌي لائبريري جنهن ۾ هزارين ڪتاب شامل آهن ۽ ان ۾ مسلسل اضافو ٿيندو رهي ٿو.",
+      "href": "https://books.sindhsalamat.com",
+      "type": "web"
+    },
+    {
+      "title": "هيلو سنڌ ڊاٽ ڪام",
+      "description": "سنڌي ٻوليءَ  مختلف لفظي رانديون، اوسي آر ۽ ڪافي ٻيا وسيلا",
+      "href": "https://hellosindh.com",
+      "type": "web"
+    }
+  ]
+}

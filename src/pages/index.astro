@@ -1,15 +1,50 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+
+const ann = site.announcement;
+const today = new Date().toISOString().slice(0, 10);
+const showAnnouncement =
+  Boolean(ann?.enabled && ann?.text?.trim()) &&
+  (!ann?.expiresAt || ann.expiresAt >= today);
 ---
 
 <BaseLayout title="makorro.com">
   <main class="center-page">
     <img src="/assets/makorro.png" alt="مڪوڙو" class="logo" />
-    <p class="welcome-text">ماڪوڙوي جي ويب پيج تي ڀليڪار</p>
+    <p class="welcome-text">{site.home.welcome}</p>
     <nav class="nav-links" aria-label="بنيادي لنڪس">
       <a href="/about">مون بابت</a>
       <a href="/projects">پراجيڪٽس</a>
-      <a href="/social">سماجي رابطہ </a>
+      <a href="/resources">اهم سنڌي لنڪس</a>
+      <a href="/social">سوشل ڳانڍاپا</a>
     </nav>
+
+    {showAnnouncement && (
+      <div class="announcement" id="site-announcement" data-expires={ann.expiresAt || ''}>
+        <strong>اعلان: </strong>
+        <span>{ann.text}</span>
+        {ann.linkHref && (
+          <span>
+            {' '}
+            <a href={ann.linkHref} target="_blank" rel="noopener noreferrer">
+              {ann.linkLabel || ann.linkHref}
+            </a>
+          </span>
+        )}
+      </div>
+    )}
   </main>
+
+  <script is:inline>
+    (() => {
+      const el = document.getElementById('site-announcement');
+      if (!el) return;
+      const exp = el.getAttribute('data-expires');
+      if (exp) {
+        const now = new Date().toISOString().slice(0, 10);
+        if (now > exp) el.remove();
+      }
+    })();
+  </script>
 </BaseLayout>

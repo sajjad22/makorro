@@ -1,0 +1,285 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+
+type ResourceItem = {
+  title: string;
+  description?: string;
+  href: string;
+  type?: string;
+};
+
+const resources: ResourceItem[] = site.resources || [];
+const sheetUrl: string = (site as { resourcesSheetUrl?: string }).resourcesSheetUrl || '';
+const PAGE_SIZE = 30;
+
+function detectType(item: ResourceItem): string {
+  const t = (item.type || '').trim().toLowerCase();
+  if (['web', 'pdf', 'playstore', 'youtube', 'text'].includes(t)) return t;
+  const url = (item.href || '').toLowerCase();
+  if (url.includes('.pdf')) return 'pdf';
+  if (url.includes('play.google.com')) return 'playstore';
+  if (url.includes('youtube.com') || url.includes('youtu.be')) return 'youtube';
+  return 'web';
+}
+
+const iconPaths: Record<string, string> = {
+  web: '<circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />',
+  pdf: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><path d="M9 15h6" /><path d="M9 11h6" />',
+  playstore: '<polygon points="6 3 20 12 6 21 6 3" />',
+  youtube: '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /><path d="m10 15 5-3-5-3z" />',
+  text: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />',
+};
+
+const filters = [
+  { id: 'all', label: 'سڀ' },
+  { id: 'web', label: 'ويب' },
+  { id: 'pdf', label: 'پي ڊي ايف' },
+  { id: 'playstore', label: 'پلي اسٽور' },
+  { id: 'youtube', label: 'يوٽيوب' },
+  { id: 'text', label: 'لکڻيون / ڪالم' },
+];
+---
+
+<BaseLayout title="اهم سنڌي لنڪس — makorro.com">
+  <main class="page-wrap">
+    <a href="/" class="back-link">← واپس</a>
+    <h1>اهم سنڌي لنڪس</h1>
+
+    <div class="filter-bar" id="filter-bar" role="group" aria-label="فلٽر">
+      {filters.map((f, idx) => (
+        <button
+          type="button"
+          class={`filter-btn${idx === 0 ? ' active' : ''}`}
+          data-filter={f.id}
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+
+    <ul class="item-list" id="resources-list" data-sheet-url={sheetUrl}>
+      {resources.map((item, idx) => {
+        const type = detectType(item);
+        const svgContent = iconPaths[type] || iconPaths.web;
+        return (
+          <li
+            class="res-item"
+            data-type={type}
+            style={idx >= PAGE_SIZE ? 'display:none;' : undefined}
+          >
+            <svg
+              class="res-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              set:html={svgContent}
+            />
+            <div>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.title}
+              </a>
+              {item.description && <span> — {item.description}</span>}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+
+    <div id="load-more-wrap" style={resources.length > PAGE_SIZE ? 'margin-top: 20px;' : 'margin-top: 20px; display: none;'}>
+      <button type="button" id="load-more-btn" class="load-more-btn">
+        وڌيڪ ڏسو
+      </button>
+    </div>
+  </main>
+
+  <script is:inline define:vars={{ iconPaths, PAGE_SIZE }}>
+    (() => {
+      const list = document.getElementById('resources-list');
+      const filterBar = document.getElementById('filter-bar');
+      const wrap = document.getElementById('load-more-wrap');
+      const btn = document.getElementById('load-more-btn');
+      if (!list || !filterBar || !wrap || !btn) return;
+
+      let activeFilter = 'all';
+      let visibleLimit = PAGE_SIZE;
+
+      function detectType(type, href) {
+        const t = (type || '').trim().toLowerCase();
+        if (['web', 'pdf', 'playstore', 'youtube', 'text'].includes(t)) return t;
+        const url = (href || '').toLowerCase();
+        if (url.includes('.pdf')) return 'pdf';
+        if (url.includes('play.google.com')) return 'playstore';
+        if (url.includes('youtube.com') || url.includes('youtu.be')) return 'youtube';
+        return 'web';
+      }
+
+      function applyView() {
+        const items = Array.from(list.querySelectorAll('li.res-item'));
+        let matched = 0;
+        let hasMore = false;
+
+        for (const li of items) {
+          const type = li.getAttribute('data-type') || 'web';
+          if (activeFilter === 'all' || type === activeFilter) {
+            matched++;
+            if (matched <= visibleLimit) {
+              li.style.display = '';
+            } else {
+              li.style.display = 'none';
+              hasMore = true;
+            }
+          } else {
+            li.style.display = 'none';
+          }
+        }
+
+        wrap.style.display = hasMore ? 'block' : 'none';
+      }
+
+      filterBar.addEventListener('click', (e) => {
+        const target = e.target.closest('button[data-filter]');
+        if (!target) return;
+        activeFilter = target.getAttribute('data-filter') || 'all';
+        visibleLimit = PAGE_SIZE;
+        filterBar.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        target.classList.add('active');
+        applyView();
+      });
+
+      function loadMore() {
+        visibleLimit += PAGE_SIZE;
+        applyView();
+      }
+
+      btn.addEventListener('click', loadMore);
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          if (entries[0]?.isIntersecting && wrap.style.display !== 'none') {
+            loadMore();
+          }
+        });
+        observer.observe(wrap);
+      }
+
+      function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let cell = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              cell += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              cell += ch;
+            }
+          } else if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(cell);
+            cell = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = '';
+            i++;
+          } else if (ch === '\n') {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+        if (cell.length > 0 || row.length > 0) {
+          row.push(cell);
+          rows.push(row);
+        }
+        return rows;
+      }
+
+      const sheetUrl = list.getAttribute('data-sheet-url');
+      if (sheetUrl) {
+        fetch(sheetUrl)
+          .then((r) => (r.ok ? r.text() : Promise.reject()))
+          .then((csv) => {
+            const rows = parseCSV(csv);
+            if (rows.length < 2) return;
+            const headers = rows[0].map((h) => h.trim().toLowerCase());
+            const iTitle = headers.indexOf('title');
+            const iDesc = headers.indexOf('description');
+            const iHref = headers.indexOf('href');
+            const iType = headers.indexOf('type');
+            if (iTitle === -1 || iHref === -1) return;
+
+            const frag = document.createDocumentFragment();
+            for (let r = 1; r < rows.length; r++) {
+              const cols = rows[r];
+              const title = (cols[iTitle] || '').trim();
+              const href = (cols[iHref] || '').trim();
+              if (!title || !href) continue;
+              const desc = iDesc !== -1 ? (cols[iDesc] || '').trim() : '';
+              const type = detectType(iType !== -1 ? cols[iType] : '', href);
+
+              const li = document.createElement('li');
+              li.className = 'res-item';
+              li.setAttribute('data-type', type);
+
+              const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+              svg.setAttribute('class', 'res-icon');
+              svg.setAttribute('viewBox', '0 0 24 24');
+              svg.setAttribute('fill', 'none');
+              svg.setAttribute('stroke', 'currentColor');
+              svg.setAttribute('stroke-width', '2');
+              svg.setAttribute('stroke-linecap', 'round');
+              svg.setAttribute('stroke-linejoin', 'round');
+              svg.setAttribute('aria-hidden', 'true');
+              svg.innerHTML = iconPaths[type] || iconPaths.web;
+
+              const box = document.createElement('div');
+              const a = document.createElement('a');
+              a.href = href;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.textContent = title;
+              box.appendChild(a);
+
+              if (desc) {
+                const span = document.createElement('span');
+                span.textContent = ' — ' + desc;
+                box.appendChild(span);
+              }
+
+              li.appendChild(svg);
+              li.appendChild(box);
+              frag.appendChild(li);
+            }
+
+            if (frag.childNodes.length > 0) {
+              list.innerHTML = '';
+              list.appendChild(frag);
+              visibleLimit = PAGE_SIZE;
+              applyView();
+            }
+          })
+          .catch(() => {
+            // Keep static fallback items from site.json
+          });
+      }
+    })();
+  </script>
+</BaseLayout>
