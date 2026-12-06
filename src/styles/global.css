@@ -10,7 +10,7 @@
   --paper: #ffffff;
   --pen-blue: #1a3b9c;
   --pen-red: #c81e1e;
-  --link-blue: #0033cc;
+  --link-color: #0284c7;
   --link-hover: #dc2626;
 }
 
@@ -26,12 +26,15 @@ body {
   color: var(--pen-blue);
   font-family: 'Pirah', 'Noto Naskh Arabic', 'Tahoma', sans-serif;
   font-size: 1.55rem;
-  line-height: 2;
+  line-height: 1.5;
 }
 
 a {
-  color: var(--link-blue);
-  text-decoration: none;
+  color: var(--link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.42em;
+  text-underline-position: under;
+  text-decoration-thickness: 1.5px;
 }
 
 a:hover {
@@ -53,7 +56,13 @@ a:hover {
   display: block;
   width: 115px;
   height: auto;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
+}
+
+.welcome-text {
+  margin: 0 0 24px;
+  color: var(--pen-red);
+  font-size: 1.5rem;
 }
 
 .nav-links {
